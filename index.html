@@ -1,0 +1,249 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Digital Resource Learning System for BIM Students</title>
+<style>
+/* BODY & GENERAL */
+body{
+    font-family: Arial, sans-serif;
+    background:#f4f6f9;
+    margin:0;
+    padding:20px;
+    transition: background 0.3s, color 0.3s;
+}
+
+a{
+    cursor:pointer;
+    color:#1a73e8;
+}
+
+a:hover{
+    text-decoration:underline;
+}
+
+/* HEADER */
+.header{
+    max-width:900px;
+    margin:0 auto 15px;
+    padding:15px 20px;
+    background:#1a73e8;
+    color:white;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    border-radius:10px;
+    box-shadow:0 4px 10px rgba(0,0,0,0.15);
+}
+
+.header h1{
+    margin:0;
+    font-size:22px;
+}
+
+/* PROFILE */
+.profile{
+    display:flex;
+    align-items:center;
+    gap:10px;
+}
+
+.profile img{
+    width:60px;
+    height:60px;
+    border-radius:50%;
+    border:2px solid white;
+    object-fit:cover;
+}
+
+.profile-text{
+    text-align:right;
+    font-size:14px;
+}
+
+.profile-text span{
+    display:block;
+    font-size:12px;
+    opacity:0.9;
+}
+
+/* SEARCH BAR */
+.top-controls{
+    max-width:900px;
+    margin:0 auto 20px;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    gap:10px;
+}
+
+.top-controls input{
+    flex:1;
+    padding:8px 12px;
+    border-radius:20px;
+    border:1px solid #ccc;
+    outline:none;
+}
+
+.top-controls button{
+    border:none;
+    border-radius:50%;
+    padding:8px 12px;
+    cursor:pointer;
+}
+
+/* SEMESTERS */
+.semester{
+    max-width:900px;
+    margin:20px auto;
+    background:#fff;
+    padding:15px;
+    border-radius:8px;
+    box-shadow:0 2px 6px rgba(0,0,0,.1);
+}
+
+#viewer{
+    max-width:900px;
+    margin:20px auto;
+    background:#fff;
+    border-radius:8px;
+    box-shadow:0 2px 6px rgba(0,0,0,.1);
+    padding:10px;
+}
+
+iframe{
+    width:100%;
+    height:500px;
+    border:none;
+}
+
+/* DARK MODE */
+body.dark{
+    background:#121212;
+    color:#fff;
+}
+
+body.dark .semester{
+    background:#1e1e1e;
+    color:#fff;
+}
+
+body.dark a{
+    color:#90caf9;
+}
+
+/* MOBILE */
+@media(max-width:600px){
+    .header{
+        flex-direction:column;
+        gap:10px;
+        text-align:center;
+    }
+    .profile-text{
+        text-align:center;
+    }
+    .top-controls{
+        flex-direction:column;
+        gap:10px;
+    }
+    .top-controls input{
+        width:100%;
+    }
+}
+</style>
+</head>
+<body>
+
+<!-- HEADER -->
+<div class="header">
+    <h1>📖 Digital Resource Learning System </h1>
+
+    <div class="profile">
+        <div class="profile-text">
+            <strong>Riya Yadav</strong>
+            <span>BIM (3rd Semester)</span>
+        </div>
+        <img src="pdf.html/WhatsApp Image 2026-01-27 at 9.10.27 PM.jpeg" alt="Profile">
+    </div>
+</div>
+
+<!-- SEARCH + DARK MODE -->
+<div class="top-controls">
+    <input type="text" id="searchInput" placeholder="🔍 Search subject..." onkeyup="searchPDF()">
+    <button onclick="toggleDark()">🌙</button>
+</div>
+
+<!-- SEMESTER 1 -->
+<div class="semester">
+<h2>BIM Semester 1</h2>
+<ul>
+    <li><a onclick="openPDF('pdf.html/Yashavant Kanetkar - Let Us C-BPB Publications (2016).pdf')">C Programming</a></li>
+    <li><a onclick="openPDF('pdf.html/mathsoln')">Mathematics</a></li>
+    <li><a onclick="openPDF('pdf.html/eng')">English</a></li>
+    <li><a onclick="openPDF('pdf.html/foit 1st sem copy')">FOIT</a></li>
+    <li><a onclick="openPDF('pdf.html/fobm 1st sem')">FOBM</a></li>
+</ul>
+
+<h3>Past Questions and Solutions</h3>
+<ul>
+    <li><a onclick="openPDF('pdf.html/c')">C Programming Notes and Past Question</a></li>
+    <li><a onclick="openPDF('pdf.html/math')">Mathematics</a></li>
+    <li><a onclick="openPDF('pdf.html/New folder (2)')">English</a></li>
+    <li><a onclick="openPDF('pdf.html/New folder (3)')">FOIT</a></li>
+    <li><a onclick="openPDF('pdf.html/fobmsoln')">FOBM</a></li>
+</ul>
+</div>
+
+<!-- SEMESTER 2 -->
+<div class="semester">
+<h2>Semester 2</h2>
+<ul>
+    <li><a onclick="openPDF('pdf.html/javanotes8.0-linked.pdf')">OOP (Java)</a></li>
+    <li><a onclick="openPDF('pdf.html/digital_logic_complete_note.pdf')">Digital Logic</a></li>
+    <li><a onclick="openPDF('pdf.html/organization behaviour(2nd sem)')">Organization Behaviour (OB)</a></li>
+    <li><a onclick="openPDF('pdf.html/HRM(2nd Sem)')">Human Resources Management (HRM)</a></li>
+</ul>
+</div>
+
+<!-- SEMESTER 3 -->
+<div class="semester">
+<h2>Semester 3</h2>
+<ul>
+    <li><a onclick="openPDF('c:/Users/Administrator/Desktop/DSA Handwritten Notes📚 (1).pdf')">Data Structures and Algorithm</a></li>
+    <li><a onclick="openPDF('pdf.html/Microprocessor 8085-Ramesh Gaonkar.pdf')">Microprocessor and Computer Architecture</a></li>
+    <li><a onclick="openPDF('pdf.html/financial_accounting_workbook_version_4_point_0.pdf')">Financial Accounting</a></li>
+    <li><a onclick="openPDF('pdf.html/JEBA31_III_Sem_Business_Statistics.pdf')">Business Statistics</a></li>
+    <li><a onclick="openPDF('https://drive.google.com/file/d/17x5jDBD75kN-NXBxsuiyB8_8F3NcqNFA/view?usp=drivesdk')">WEB Technology I</a></li>
+</ul>
+</div>
+
+<!-- PDF Viewer -->
+<div id="viewer">
+<iframe id="pdfFrame"></iframe>
+</div>
+
+<script>
+function openPDF(file){
+    document.getElementById("pdfFrame").src = file;
+    document.getElementById("viewer").scrollIntoView({behavior:"smooth"});
+}
+
+/* SEARCH FUNCTION */
+function searchPDF(){
+    let input = document.getElementById('searchInput').value.toLowerCase();
+    let semesters = document.querySelectorAll('.semester');
+    semesters.forEach(sem => {
+        let lis = sem.querySelectorAll('li');
+        lis.forEach(li => {
+            li.style.display = li.innerText.toLowerCase().includes(input) ? '' : 'none';
+        });
+    });
+}
+
+/* DARK MODE TOGGLE */
+function toggleDark(){
+    document.body.classList.toggle('dark');
+}
+</script>
+</body>
+</html>
